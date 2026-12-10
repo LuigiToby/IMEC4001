@@ -11,6 +11,7 @@ from urllib.parse import quote
 ROOT = Path(__file__).resolve().parent.parent
 SOLUCIONES = ROOT / "soluciones"
 SITE = ROOT / "site"
+LANDING_ASSETS = Path(__file__).with_name("landing-assets")
 
 
 def get_title(notebook):
@@ -84,6 +85,7 @@ def main():
         encoding="utf-8",
     )
 
+    shutil.copytree(LANDING_ASSETS, SITE / "web-assets")
     print(f"Sitio generado en: {SITE}")
 
 
