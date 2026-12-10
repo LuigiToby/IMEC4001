@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="web-assets/portfolio.css" />
   <script src="web-assets/theme.js" defer></script>
   <script src="web-assets/language.js" defer></script>
+  <script src="web-assets/preview.js" defer></script>
 </head>
 <body class="portfolio-content" data-site-copy>
 <div class="site">
@@ -29,13 +30,45 @@
     </div>
   </header>
   <main class="page-content project-content">
-    <a class="page-back" href="https://luisarodrigueza.com/projects/matematicas-aplicadas/" data-es-href="https://luisarodrigueza.com/projects/matematicas-aplicadas/es/" data-es="← Ficha del portafolio">← Portfolio entry</a>
+    <a class="page-back" href="https://luisarodrigueza.com/projects/" data-es-href="https://luisarodrigueza.com/projects/es/" data-es="← Proyectos">← Projects</a>
     <header class="article-header project-heading project-list">
       <p class="section-label">IMEC 4001 · Universidad de los Andes · 2026-2</p>
       <h1 class="page-title" data-es="Soluciones de Matemáticas Aplicadas">Applied Mathematics Solutions</h1>
       <p class="page-desc" data-es="Cuadernos en español.">Notebook content is in Spanish.</p>
+      <a class="portfolio-action portfolio-action-secondary" href="#resources" data-es="Ver los cuadernos">Browse the notebooks</a>
     </header>
-    <nav class="item-list project-list" aria-label="Solution notebooks">
+    <section class="project-list index-header" aria-labelledby="demo-heading">
+      <h2 id="demo-heading" class="section-label" data-es="Animaciones">Animations</h2>
+      <div class="portfolio-cards">
+      <figure class="portfolio-demo">
+        <video controls loop muted playsinline preload="none" poster="web-assets/media/vibracion-barra.webp" width="700" height="350" aria-labelledby="demo-title-1">
+          <source src="web-assets/media/vibracion-barra.mp4" type="video/mp4" />
+          <a href="web-assets/media/vibracion-barra.mp4" data-es="Descargar animación">Download animation</a>
+        </video>
+        <figcaption class="portfolio-demo-caption">
+          <div>
+            <strong id="demo-title-1" data-es="Vibración de una barra con resorte">Vibration of a spring-supported bar</strong>
+            <span data-es="La línea azul muestra el desplazamiento de la barra a medida que transcurre el tiempo.">The blue curve tracks displacement along the bar as time advances.</span>
+          </div>
+          <button type="button" class="portfolio-demo-play" aria-labelledby="demo-play-1 demo-title-1" hidden><span id="demo-play-1" hidden data-es="Reproducir">Play</span></button>
+        </figcaption>
+      </figure>
+      <figure class="portfolio-demo">
+        <video controls loop muted playsinline preload="none" poster="web-assets/media/modos-normales.webp" width="1200" height="400" aria-labelledby="demo-title-2">
+          <source src="web-assets/media/modos-normales.mp4" type="video/mp4" />
+          <a href="web-assets/media/modos-normales.mp4" data-es="Descargar animación">Download animation</a>
+        </video>
+        <figcaption class="portfolio-demo-caption">
+          <div>
+            <strong id="demo-title-2" data-es="Dos modos de vibración">Two normal modes</strong>
+            <span data-es="Las dos masas oscilan en fase en el primer modo y en sentidos opuestos en el segundo.">The masses move in phase in the first mode and in opposite directions in the second.</span>
+          </div>
+          <button type="button" class="portfolio-demo-play" aria-labelledby="demo-play-2 demo-title-2" hidden><span id="demo-play-2" hidden data-es="Reproducir">Play</span></button>
+        </figcaption>
+      </figure>
+      </div>
+    </section>
+    <nav id="resources" class="item-list project-list" aria-label="Solution notebooks">
 $entries
     </nav>
   </main>
