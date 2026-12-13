@@ -5,211 +5,73 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title data-es="IMEC 4001 — Soluciones">IMEC 4001 — Solutions</title>
     <link rel="canonical" href="https://luisarodrigueza.com/IMEC4001/">
-    <script src="web-assets/language.js" defer></script>
-
-    <style>
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            margin: 0;
-            background: #ffffff;
-            color: #111111;
-            font-family:
-                Helvetica,
-                Arial,
-                sans-serif;
-        }
-
-        main {
-            max-width: 900px;
-            margin: 0 auto;
-            padding: 80px 30px;
-        }
-
-        .course-header {
-            margin-bottom: 70px;
-        }
-
-        .eyebrow {
-            font-size: 13px;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-            color: #777;
-            margin-bottom: 15px;
-        }
-
-        h1 {
-            margin: 0;
-            font-size: clamp(42px, 8vw, 72px);
-            line-height: 0.95;
-            letter-spacing: -0.05em;
-            font-weight: 700;
-        }
-
-        .subtitle {
-            margin-top: 20px;
-            color: #666;
-            font-size: 17px;
-        }
-
-        .solutions {
-            border-top: 1px solid #ddd;
-        }
-
-        .solution {
-            display: grid;
-            grid-template-columns: 60px 1fr 30px;
-            align-items: center;
-            gap: 20px;
-            padding: 25px 0;
-            border-bottom: 1px solid #ddd;
-            text-decoration: none;
-            color: inherit;
-            transition: padding 0.15s ease;
-        }
-
-        .solution:hover {
-            padding-left: 10px;
-        }
-
-        .number {
-            color: #999;
-            font-family: monospace;
-            font-size: 14px;
-        }
-
-        .solution h2 {
-            margin: 0 0 5px;
-            font-size: 21px;
-            font-weight: 600;
-        }
-
-        .solution p {
-            margin: 0;
-            color: #888;
-            font-family: monospace;
-            font-size: 13px;
-        }
-
-        .arrow {
-            font-size: 22px;
-        }
-
-        footer {
-            margin-top: 70px;
-            padding-top: 20px;
-            border-top: 1px solid #ddd;
-            color: #888;
-            font-size: 13px;
-        }
-
-        @media (max-width: 600px) {
-            main {
-                padding: 50px 20px;
-            }
-
-            .solution {
-                grid-template-columns: 40px 1fr 20px;
-                gap: 10px;
-            }
-        }
-
-.portfolio-header { border-bottom: 1px solid #ddd; }
-.portfolio-header-inner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    max-width: 900px;
-    margin: 0 auto;
-    min-height: 56px;
-    padding: 0 30px;
-}
-.portfolio-back { color: inherit; font-size: .875rem; text-decoration: none; }
-.portfolio-back:hover { text-decoration: underline; }
-.portfolio-language { display: flex; gap: .3rem; }
-.portfolio-language button {
-    padding: .5rem;
-    border: 0;
-    background: transparent;
-    color: #595959;
-    font: .8rem ui-monospace, monospace;
-    cursor: pointer;
-}
-.portfolio-language button[aria-pressed="true"] {
-    color: #171717;
-    text-decoration: underline;
-    text-underline-offset: .25em;
-}
-@media (max-width: 600px) {
-    .portfolio-header-inner { padding-inline: 20px; }
-}
-
-        .membrane { margin-bottom: 48px; }
-        .membrane h2 { font-size: 21px; margin: 0 0 10px; }
-        .membrane-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
-        .membrane-grid figure { margin: 0; min-width: 0; }
-        .membrane-grid video { display: block; width: 100%; height: auto; background: #fff; border: 1px solid #ddd; }
-        .membrane-grid figcaption { margin-top: .6rem; color: #505050; font-size: .9rem; line-height: 1.45; }
-        .membrane p { color: #555; line-height: 1.5; }
-        .membrane p a { color: inherit; text-underline-offset: .2em; }
-        .solution:focus-visible { outline: 2px solid #235587; outline-offset: 3px; }
-        @media (max-width: 600px) {
-            .membrane-grid { grid-template-columns: 1fr; }
-        }
-    </style>
+  <link rel="stylesheet" href="/style.css" />
+  <link rel="stylesheet" href="/projects/project-page.css" />
+  <script src="/theme.js" defer></script>
+  <script src="/language.js" defer></script>
 </head>
 
 <body data-site-copy>
-<header class="portfolio-header">
-  <div class="portfolio-header-inner">
-    <a class="portfolio-back" href="https://luisarodrigueza.com/" data-es="← Portafolio">← Portfolio</a>
-    <nav class="portfolio-language" aria-label="Language / Idioma">
-      <button type="button" data-site-copy-language="en" lang="en" hidden>EN</button>
-      <button type="button" data-site-copy-language="es" lang="es" hidden>ES</button>
-    </nav>
-  </div>
-</header>
-<main>
-
-<header class="course-header">
-    <div class="eyebrow">Universidad de los Andes · 2026-2</div>
-    <h1>IMEC 4001</h1>
-    <p class="subtitle" data-es="Matemáticas Aplicadas — Soluciones">Applied Mathematics — Solutions</p>
-</header>
-
-<section class="membrane" aria-labelledby="membrane-heading">
-    <h2 id="membrane-heading" data-es="Vibración de una membrana anular">Vibration of an annular membrane</h2>
-    <p><a href="LuisARodriguezA_tarea6.html" data-es="Ver el modelo con funciones de Bessel en la Tarea 6">See the Bessel-function model in Assignment 6</a></p>
-    <div class="membrane-grid">
-        <figure>
-            <video controls loop muted playsinline preload="none" poster="web-assets/media/membrana-modos-radiales.webp"
-                   width="720" height="560" aria-labelledby="mode-caption">
-                <source src="web-assets/media/membrana-modos-radiales.mp4" type="video/mp4">
-                <a href="web-assets/media/membrana-modos-radiales.mp4" data-es="Abrir animación de los modos radiales">Open the radial-mode animation</a>
-            </video>
-            <figcaption id="mode-caption" data-es="Los tres primeros modos radiales del anillo, normalizados para comparar sus formas.">The first three radial modes of the annulus, normalized to compare their shapes.</figcaption>
-        </figure>
-        <figure>
-            <video controls loop muted playsinline preload="none" poster="web-assets/media/membrana-vibracion.webp"
-                   width="720" height="560" aria-labelledby="vibration-caption">
-                <source src="web-assets/media/membrana-vibracion.mp4" type="video/mp4">
-                <a href="web-assets/media/membrana-vibracion.mp4" data-es="Abrir animación de la vibración">Open the vibration animation</a>
-            </video>
-            <figcaption id="vibration-caption" data-es="Evolución del desplazamiento transversal al superponer los tres modos con velocidad inicial nula.">Transverse motion over time when the three modes are superposed with zero initial velocity.</figcaption>
-        </figure>
+<div class="site">
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" class="header-name" data-site-language="en">main</a>
+      <nav class="header-nav" aria-label="Main navigation">
+        <a href="/projects/" class="nav-link active" data-es="proyectos" data-es-href="/projects/es/" data-site-language="en">projects</a>
+        <a href="/bookshelf/" class="nav-link" data-site-language="en">bookshelf</a>
+      </nav>
+      <div class="header-controls">
+        <button type="button" id="mode-toggle" class="ctrl-btn" aria-label="Light theme" aria-pressed="false" hidden>○</button>
+        <nav class="portfolio-language" aria-label="Language / Idioma">
+          <button type="button" class="ctrl-btn" data-site-copy-language="en" lang="en" hidden>EN</button>
+          <button type="button" class="ctrl-btn" data-site-copy-language="es" lang="es" hidden>ES</button>
+        </nav>
+      </div>
     </div>
-</section>
+  </header>
+  <main class="page-content project-page">
 
-<section class="solutions" aria-label="Notebooks / Cuadernos">
-$entries
-</section>
+    <header class="article-header project-heading">
+        <div class="project-meta">Universidad de los Andes · 2026-2</div>
+        <h1 class="page-title">IMEC 4001</h1>
+        <p class="page-desc" data-es="Matemáticas Aplicadas — Soluciones">Applied Mathematics — Solutions</p>
+    </header>
 
-<footer>
-    Luis Alejandro Rodríguez · IMEC 4001
-</footer>
+    <section class="project-section" aria-labelledby="membrane-heading">
+        <h2 id="membrane-heading" data-es="Vibración de una membrana anular">Vibration of an annular membrane</h2>
+        <p><a class="project-text-link" href="LuisARodriguezA_tarea6.html" data-es="Ver el modelo con funciones de Bessel en la Tarea 6">See the Bessel-function model in Assignment 6</a></p>
+        <div class="project-gallery">
+            <figure class="project-media">
+                <video controls loop muted playsinline preload="none" poster="web-assets/media/membrana-modos-radiales.webp"
+                       width="720" height="560" aria-labelledby="mode-caption">
+                    <source src="web-assets/media/membrana-modos-radiales.mp4" type="video/mp4">
+                    <a href="web-assets/media/membrana-modos-radiales.mp4" data-es="Abrir animación de los modos radiales">Open the radial-mode animation</a>
+                </video>
+                <figcaption id="mode-caption" data-es="Los tres primeros modos radiales del anillo, normalizados para comparar sus formas.">The first three radial modes of the annulus, normalized to compare their shapes.</figcaption>
+            </figure>
+            <figure class="project-media">
+                <video controls loop muted playsinline preload="none" poster="web-assets/media/membrana-vibracion.webp"
+                       width="720" height="560" aria-labelledby="vibration-caption">
+                    <source src="web-assets/media/membrana-vibracion.mp4" type="video/mp4">
+                    <a href="web-assets/media/membrana-vibracion.mp4" data-es="Abrir animación de la vibración">Open the vibration animation</a>
+                </video>
+                <figcaption id="vibration-caption" data-es="Evolución del desplazamiento transversal al superponer los tres modos con velocidad inicial nula.">Transverse motion over time when the three modes are superposed with zero initial velocity.</figcaption>
+            </figure>
+        </div>
+    </section>
 
-</main>
+    <section class="project-section" aria-labelledby="solutions-heading">
+        <h2 id="solutions-heading" data-es="Soluciones">Solutions</h2>
+        <ul class="project-resources">
+    $entries
+        </ul>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span class="footer-text">Luis Alejandro Rodríguez · IMEC 4001</span>
+    </div>
+  </footer>
+</div>
 </body>
 </html>

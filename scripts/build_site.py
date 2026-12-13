@@ -48,6 +48,7 @@ def convert_notebook(notebook, output):
 
 
 ENGLISH_TITLES = {
+    "tarea1": "Assignment 1",
     "tarea2": "Assignment 2 — Dynamical systems",
     "tarea3": "Assignment 3 — Normal modes, thermal systems, and energy conservation",
     "tarea4": "Assignment 4 — Vibrations of a bar with a spring",
@@ -59,21 +60,35 @@ ENGLISH_TITLES = {
 }
 
 
-def make_index(notebooks):
+def make_index(notebooks, pdfs):
+    notebooks_by_stem = {notebook.stem: notebook for notebook in notebooks}
+    pdfs_by_stem = {pdf.stem: pdf for pdf in pdfs}
+
     entries = []
-    for number, notebook in enumerate(notebooks, start=1):
-        filename = quote(notebook.stem + ".html")
-        title_es = get_title(notebook)
-        key = notebook.stem.removeprefix("LuisARodriguezA_")
+    for number, stem in enumerate(sorted(notebooks_by_stem.keys() | pdfs_by_stem.keys()), start=1):
+        notebook = notebooks_by_stem.get(stem)
+        pdf = pdfs_by_stem.get(stem)
+        key = stem.removeprefix("LuisARodriguezA_")
+        title_es = get_title(notebook) if notebook else key.replace("tarea", "Tarea ")
         title_en = ENGLISH_TITLES.get(key, title_es)
-        entries.append(f"""    <a class="solution" href="{filename}">
-        <span class="number" aria-hidden="true">{number:02d}</span>
-        <div>
-            <h2 data-es="{html.escape(title_es)}">{html.escape(title_en)}</h2>
-            <p>{html.escape(notebook.stem)}</p>
-        </div>
-        <span class="arrow" aria-hidden="true">→</span>
-    </a>""")
+        actions = []
+        if notebook:
+            filename = quote(notebook.stem + ".html")
+            actions.append(
+                f'<a class="project-link" href="{filename}" aria-describedby="solution-{number}" data-es="Código">Code</a>'
+            )
+        if pdf:
+            actions.append(f'<a class="project-link" href="{quote(pdf.name)}" aria-describedby="solution-{number}">PDF</a>')
+        links = "\n".join(f"                {action}" for action in actions)
+        entries.append(f"""            <li class="project-resource">
+                <div>
+                    <h3 class="project-resource-title" id="solution-{number}" data-es="{html.escape(title_es)}">{html.escape(title_en)}</h3>
+                    <p class="project-resource-meta">{html.escape(stem)}</p>
+                </div>
+                <div class="project-actions">
+{links}
+                </div>
+            </li>""")
     template = Template(Path(__file__).with_name("landing.html").read_text(encoding="utf-8"))
     return template.substitute(entries="\n".join(entries))
 
@@ -86,8 +101,10 @@ def main():
 
     notebooks = sorted(SOLUCIONES.glob("*.ipynb"))
 
-    if not notebooks:
-        print("No se encontraron notebooks en soluciones/")
+    pdfs = sorted(SOLUCIONES.glob("*.pdf"))
+
+    if not notebooks and not pdfs:
+        print("No se encontraron soluciones en soluciones/")
         return
 
     print(f"Encontrados {len(notebooks)} notebooks.")
@@ -96,7 +113,10 @@ def main():
         print(f"Convirtiendo: {notebook.name}")
         convert_notebook(notebook, SITE)
 
-    index = make_index(notebooks)
+    for pdf in pdfs:
+        shutil.copy2(pdf, SITE / pdf.name)
+
+    index = make_index(notebooks, pdfs)
 
     (SITE / "index.html").write_text(
         index,
