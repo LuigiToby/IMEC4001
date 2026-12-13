@@ -47,15 +47,33 @@ def convert_notebook(notebook, output):
     )
 
 
+ENGLISH_TITLES = {
+    "tarea2": "Assignment 2 — Dynamical systems",
+    "tarea3": "Assignment 3 — Normal modes, thermal systems, and energy conservation",
+    "tarea4": "Assignment 4 — Vibrations of a bar with a spring",
+    "tarea5": "Assignment 5",
+    "tarea6": "Assignment 6 — Bessel functions",
+    "tarea7": "Assignment 7 — Dynamical systems",
+    "tarea8": "Assignment 8 — Dynamical systems",
+    "tarea8_estudio": "Assignment 8 — Dynamical systems and vortex formation",
+}
+
+
 def make_index(notebooks):
     entries = []
-    for notebook in notebooks:
+    for number, notebook in enumerate(notebooks, start=1):
         filename = quote(notebook.stem + ".html")
-        title = html.escape(get_title(notebook))
-        entries.append(f"""      <a class="item-entry" href="{filename}">
-        <span class="item-title" lang="es">{title}</span>
-        <span class="item-meta" aria-hidden="true">↗</span>
-      </a>""")
+        title_es = get_title(notebook)
+        key = notebook.stem.removeprefix("LuisARodriguezA_")
+        title_en = ENGLISH_TITLES.get(key, title_es)
+        entries.append(f"""    <a class="solution" href="{filename}">
+        <span class="number" aria-hidden="true">{number:02d}</span>
+        <div>
+            <h2 data-es="{html.escape(title_es)}">{html.escape(title_en)}</h2>
+            <p>{html.escape(notebook.stem)}</p>
+        </div>
+        <span class="arrow" aria-hidden="true">→</span>
+    </a>""")
     template = Template(Path(__file__).with_name("landing.html").read_text(encoding="utf-8"))
     return template.substitute(entries="\n".join(entries))
 
